@@ -1,3 +1,10 @@
+## GauMeoDaThanh — Sofle v1 Keymap
+
+![Sofle Keymap](keyboards/sofle/keymaps/via/keymap.svg)
+
+Chi tiết phím đèn RGB, combo & hướng dẫn tải `.hex`: [keyboards/sofle/keymaps/via/README.md](keyboards/sofle/keymaps/via/README.md)
+
+---
 # Quantum Mechanical Keyboard Firmware
 
 [![Current Version](https://img.shields.io/github/tag/qmk/qmk_firmware.svg)](https://github.com/qmk/qmk_firmware/tags)
