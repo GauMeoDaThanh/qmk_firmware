@@ -7,3 +7,9 @@
 #define MOUSEKEY_MAX_SPEED 4        // Default is 10
 #define MOUSEKEY_TIME_TO_MAX 30      // Default is 30
 #define MOUSEKEY_INTERVAL 16
+
+// Flash size optimizations
+#define LAYER_STATE_8BIT
+#define NO_ACTION_ONESHOT
+#define NO_DEBUG
+#define NO_PRINT

@@ -40,16 +40,16 @@
 		"max_brightness": 255,
         "sleep": true,
         "animations": {
-            "breathing": false,
+            "breathing": true,
             "rainbow_mood": true,
-            "rainbow_swirl": false,
+            "rainbow_swirl": true,
             "snake": false,
             "knight": false,
             "christmas": false,
-            "static_gradient": false,
+            "static_gradient": true,
             "rgb_test": false,
-            "alternating": false,
-            "twinkle": false
+            "alternating": true,
+            "twinkle": true
         }
     },
     "rgb_matrix": {
