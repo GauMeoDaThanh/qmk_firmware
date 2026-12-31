@@ -187,51 +187,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 }
             }
             break;
-        case C(G(KC_LEFT)):
-            if (record->event.pressed) {
-                register_mods(mod_config(MOD_LGUI | MOD_LCTL));
-                register_code(KC_LEFT);
-            } else {
-                unregister_mods(mod_config(MOD_LGUI | MOD_LCTL));
-                unregister_code(KC_LEFT);
-            }
-            break;
-        case C(G(KC_RIGHT)):
-            if (record->event.pressed) {
-                register_mods(mod_config(MOD_LGUI | MOD_LCTL));
-                register_code(KC_RIGHT);
-            } else {
-                unregister_mods(mod_config(MOD_LGUI | MOD_LCTL));
-                unregister_code(KC_RIGHT);
-            }
-            break;
-        case G(KC_TAB):
-            if (record->event.pressed) {
-                register_mods(mod_config(MOD_LGUI));
-                register_code(KC_TAB);
-            } else {
-                unregister_mods(mod_config(MOD_LGUI));
-                unregister_code(KC_TAB);
-            }
-            break;
-        case C(G(KC_D)):
-            if (record->event.pressed) {
-                register_mods(mod_config(MOD_LGUI | MOD_LCTL));
-                register_code(KC_D);
-            } else {
-                unregister_mods(mod_config(MOD_LGUI | MOD_LCTL));
-                unregister_code(KC_D);
-            }
-            break;
-        case C(G(KC_F4)):
-            if (record->event.pressed) {
-                register_mods(mod_config(MOD_LGUI | MOD_LCTL));
-                register_code(KC_F4);
-            } else {
-                unregister_mods(mod_config(MOD_LGUI | MOD_LCTL));
-                unregister_code(KC_F4);
-            }
-            break;
         case KC_DELLINE:
             if (record->event.pressed) {
                 tap_code(KC_HOME);
