@@ -11,3 +11,8 @@
 // Flash size optimizations (NO_DEBUG/NO_PRINT already set when CONSOLE_ENABLE=no)
 #define LAYER_STATE_8BIT
 #define NO_ACTION_ONESHOT
+
+// WS2812 + ATmega32U4 split stability (prevent 5V sag & soft_serial corruption)
+#define RGBLIGHT_DEFAULT_VAL 70
+#define RGBLIGHT_DEFAULT_MODE RGBLIGHT_MODE_STATIC_GRADIENT
+#define RGBLIGHT_VAL_STEP 10
