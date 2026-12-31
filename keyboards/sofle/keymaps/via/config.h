@@ -8,8 +8,6 @@
 #define MOUSEKEY_TIME_TO_MAX 30      // Default is 30
 #define MOUSEKEY_INTERVAL 16
 
-// Flash size optimizations
+// Flash size optimizations (NO_DEBUG/NO_PRINT already set when CONSOLE_ENABLE=no)
 #define LAYER_STATE_8BIT
 #define NO_ACTION_ONESHOT
-#define NO_DEBUG
-#define NO_PRINT
