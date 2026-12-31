@@ -116,53 +116,25 @@ bool encoder_update_kb(uint8_t index, bool clockwise) {
         return false;
     }
     switch (get_highest_layer(layer_state)) {
-    case 1:
-        if (index == 0) {
-            if (clockwise) {
-                tabtimer = timer_read();
-                if(!tabbing) {
-                    register_code(KC_LCTL);
-                    tabbing = true;
-                    holding_ctrl = true;
-                    holding_alt = false;
-                }
-                tap_code(KC_TAB);
-            } else {
-                tabtimer = timer_read();
-                if(!tabbing) {
-                    register_code(KC_LCTL);
-                    holding_ctrl = true;
-                    holding_alt = false;
-                    tabbing = true;
-                }
-                register_code(KC_LSFT);
-                tap_code(KC_TAB);
-                unregister_code(KC_LSFT);
-            }
-        } else if (index == 1) {
-            if (clockwise) {
-                tabtimer = timer_read();
-                if(!tabbing) {
-                    register_code(KC_LALT);
-                    holding_alt = true;
-                    holding_ctrl = false;                    
-                    tabbing = true;
-                }
-                tap_code(KC_TAB);
-            } else {
-                tabtimer = timer_read();
-                if(!tabbing) {
-                    register_code(KC_LALT);
-                    holding_alt = true;
-                    holding_ctrl = false;
-                    tabbing = true;
-                }
-                register_code(KC_LSFT);
-                tap_code(KC_TAB);
-                unregister_code(KC_LSFT);
-            }
+    case 1: {
+        bool is_ctrl = (index == 0);
+        uint8_t mod  = is_ctrl ? KC_LCTL : KC_LALT;
+        tabtimer = timer_read();
+        if (!tabbing) {
+            register_code(mod);
+            holding_ctrl = is_ctrl;
+            holding_alt  = !is_ctrl;
+            tabbing      = true;
+        }
+        if (clockwise) {
+            tap_code(KC_TAB);
+        } else {
+            register_code(KC_LSFT);
+            tap_code(KC_TAB);
+            unregister_code(KC_LSFT);
         }
         break;
+    }
     default:
         if (index == 0) { 
             if (clockwise) {

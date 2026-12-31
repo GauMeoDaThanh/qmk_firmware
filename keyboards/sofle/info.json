@@ -37,19 +37,19 @@
         "led_count": 16,
 		"split": true,
         "split_count": [8, 8],
-		"max_brightness": 255,
+		"max_brightness": 120,
         "sleep": true,
         "animations": {
-            "breathing": false,
+            "breathing": true,
             "rainbow_mood": true,
-            "rainbow_swirl": false,
+            "rainbow_swirl": true,
             "snake": false,
             "knight": false,
             "christmas": false,
-            "static_gradient": false,
+            "static_gradient": true,
             "rgb_test": false,
-            "alternating": false,
-            "twinkle": false
+            "alternating": true,
+            "twinkle": true
         }
     },
     "rgb_matrix": {

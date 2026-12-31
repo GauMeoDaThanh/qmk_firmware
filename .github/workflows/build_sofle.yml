@@ -1,0 +1,89 @@
+name: Build Sofle Firmware & Draw Keymap
+
+on:
+  push:
+    paths:
+      - 'keyboards/sofle/**'
+      - '!keyboards/sofle/**/*.svg'
+      - '!keyboards/sofle/**/README.md'
+      - '.github/workflows/build_sofle.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/qmk/qmk_cli:latest
+
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Configure git safe directory
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Show toolchain version
+        run: |
+          avr-gcc --version | head -n 1
+          qmk --version
+
+      - name: Compile Sofle firmware (sofle/rev1 via)
+        run: qmk compile -kb sofle/rev1 -km via
+
+      - name: Firmware size & top symbols report
+        if: always()
+        run: |
+          if [ -f .build/sofle_rev1_via.elf ]; then
+            echo "## Firmware Size Report" >> "$GITHUB_STEP_SUMMARY"
+            echo '`' >> "$GITHUB_STEP_SUMMARY"
+            avr-size --format=avr --mcu=atmega32u4 .build/sofle_rev1_via.elf | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "Top 25 largest symbols:" >> "$GITHUB_STEP_SUMMARY"
+            avr-nm --size-sort -r .build/sofle_rev1_via.elf | head -n 25 | tee -a "$GITHUB_STEP_SUMMARY"
+            echo '`' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No .elf file generated (check compile logs)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Generate keymap SVG with keymap-drawer
+        run: |
+          # Export QMK keymap.c to JSON
+          qmk c2json -kb sofle/rev1 -km via keyboards/sofle/keymaps/via/keymap.c --no-cpp > /tmp/keymap_raw.json || true
+          qmk c2json -kb sofle/rev1 -km via keyboards/sofle/keymaps/via/keymap.c > /tmp/keymap.json
+
+          # Install keymap-drawer in an isolated venv (PEP 668 safe)
+          python3 -m venv /tmp/kd-venv
+          /tmp/kd-venv/bin/pip install --quiet --upgrade pip keymap-drawer
+
+          # Parse & draw Sofle layout SVG
+          /tmp/kd-venv/bin/keymap parse -q /tmp/keymap.json > /tmp/keymap.yaml
+          /tmp/kd-venv/bin/keymap draw -k sofle/rev1 /tmp/keymap.yaml > keyboards/sofle/keymaps/via/keymap.svg
+
+          echo "Generated SVG size: $(wc -c < keyboards/sofle/keymaps/via/keymap.svg) bytes"
+
+      - name: Commit updated keymap.svg
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f keyboards/sofle/keymaps/via/keymap.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(sofle): auto-update keymap.svg [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "keymap.svg is already up to date."
+          fi
+
+      - name: Upload firmware artifact (.hex & .elf & svg)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sofle-rev1-via-firmware
+          path: |
+            *.hex
+            .build/sofle_rev1_via.elf
+            keyboards/sofle/keymaps/via/keymap.svg
+          if-no-files-found: error
